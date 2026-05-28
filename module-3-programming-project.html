@@ -1,0 +1,200 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>CMPS 260: Module 3 Programming Project</title>
+<style>* { font-family: monospace; }</style>
+<script>
+
+// NOTE: You must implement the data structures using the prototype approach.
+//       This is not what the book uses, so you have to convert it.
+//       See also: https://it.pointpark.edu/tutorials/no-prototype-vs-prototype/
+
+// NOTE: Please review the following links regularly:
+//       https://it.pointpark.edu/tutorials/arrays-vs-objects/
+//       https://it.pointpark.edu/tutorials/no-prototype-vs-prototype/
+//       https://it.pointpark.edu/tutorials/implementation-vs-interface/
+
+
+
+//---------//
+// Project //
+//---------//
+console.log("Project");
+
+// 1. Implement the linked list data structure using the prototype.
+
+function LinkedList() {
+  this.Node = function(element) {
+    this.element = element;
+    this.next = undefined;
+  };
+
+  this.Length = 0;
+  this.head = undefined;
+}
+
+// add the prototype methods
+
+LinkedList.prototype.append = function(element) {
+  var node = new this.Node(element);
+  var current;
+
+  if(this.head === undefined) {
+    this.head = node;
+  } else {
+    current = this.head;
+
+    while (current.next !== undefined) {
+      current = current.next;
+    }
+    current.next = node;
+  }
+  this.Length++;
+};
+
+LinkedList.prototype.getNodeAt = function(position) {
+  if (position >= 0 && position < this.Length) {
+    var current = this.head;
+
+    for (var i =  0; i < position; i++) {
+      current = current.next;
+    }
+    return current;
+  }
+  return undefined;
+};
+
+LinkedList.prototype.appendNode = function(node) {
+  if (node === undefined || node === null) {
+    return;
+  }
+  if (this.head === undefined){
+    this.head = node;
+  } else {
+    var current = this.head;
+    while (current.next !== undefined) {
+      current = current.next;
+    }
+    current.next = node;
+  }
+};
+
+LinkedList.prototype.print = function() {
+  var current = this.head;
+  var result = "";
+
+  while (current !== undefined) {
+    result = result + current.element.name + " -> ";
+
+    current = current.next;
+  }
+  console.log(result);
+};
+
+/* LinkedList.prototype.size = function() {  // test size method
+  return this.length;
+};
+*/
+
+LinkedList.prototype.size = function(){
+  var current = this.head;
+  var count = 0;
+
+  while (current !== undefined){
+    count++;
+    current = current.next;
+  }
+  return count;
+};
+
+// 2. Linked lists are often used for problems where a lot of information can
+//    be shared in a certain way. For example, suppose we have the following
+//    directions involving 7 different landmarks:
+//       1. A1 -> B -> C -> D -> E
+//       2. A2 -> B -> C -> D -> E
+//       3. A3 -> A4 -> C -> D -> E
+//    As you can see, all of these chains have a lot in common. They start out
+//    as three separate linked lists but converge into one that ends with
+//    C -> D -> E. We will implement this but need to make some modifications.
+
+// creating the landmarks
+function Landmark(name) {
+  this.name = name;
+  // this would normally store more information, such as location
+}
+
+var a1 = new Landmark("A1");
+var a2 = new Landmark("A2");
+var a3 = new Landmark("A3");
+var a4 = new Landmark("A4");
+var b = new Landmark("B");
+var c = new Landmark("C");
+var d = new Landmark("D");
+var e = new Landmark("E");
+
+var list1 = new LinkedList();
+var list2 = new LinkedList();
+var list3 = new LinkedList();
+
+// 1. Store the landmarks for directions (1) in list1 using append.
+
+list1.append(a1);
+list1.append(b);
+list1.append(c);
+list1.append(d);
+list1.append(e);
+
+
+
+// 2. Store the landmarks for directions (2) in list2, but only include A2 for
+//    now (so do NOT add B, C, D, and E just yet).
+
+list2.append(a2);
+
+// 3. Implement a getNodeAt(position) method (using the prototype) that returns
+//    the node in a linked list at a given position (make sure to return the
+//    node and not the element!).
+
+// 4. Implement an appendNode(node) method (using the prototype) that appends a
+//    node to a linked list (as opposed to an element!).
+
+// 5. Uncomment the lines below and make sure the correct directions are
+//    printed (see above).
+
+var tmpNode = list1.getNodeAt(1); // NOTE: this is the node containing B
+list2.appendNode(tmpNode); // append 'node B' to 'node A2'
+
+list1.print();
+list2.print();
+
+// 6. Follow the same steps for directions (3). First add A3 and A4 to list3,
+//    then get the third node (second position) from list1, and append this
+//    node to list3.
+
+list3.append(a3);
+list3.append(a4);
+
+var tmpNode2 = list1.getNodeAt(2);
+list3.appendNode(tmpNode2);
+
+list3.print();
+
+// 7. What is the problem with the size() method? How can you fix this?
+
+//   Traditional size methods were returning inaccuratly, and i bleieve its beucase
+//   when we append a node to a new list it bypass the "length++" portion
+//   and think you just have 1 or 2 nodes in a list.
+//   to fix this we should add a loop to cycle thorugh and count the luist manually
+
+console.log(list1.size());
+console.log(list2.size());
+console.log(list3.size());
+
+
+</script>
+</head>
+<body>
+  See console!
+</body>
+</html>
